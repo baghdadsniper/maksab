@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://baghdadsniper.github.io/maksab/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://baghdadsniper.github.io/maksab/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://baghdadsniper.github.io/maksab/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://baghdadsniper.github.io/maksab/" />
+  </url>
+  <url>
+    <loc>https://baghdadsniper.github.io/maksab/?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://baghdadsniper.github.io/maksab/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://baghdadsniper.github.io/maksab/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://baghdadsniper.github.io/maksab/" />
+  </url>
+  <url>
+    <loc>https://baghdadsniper.github.io/maksab/?lang=ar</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://baghdadsniper.github.io/maksab/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://baghdadsniper.github.io/maksab/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://baghdadsniper.github.io/maksab/" />
+  </url>
+</urlset>
