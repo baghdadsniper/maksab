@@ -1,20 +1,10 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# MAKSAB Digital Services
 
-# Run and deploy your AI Studio app
+Bilingual marketing site. The public preview is [https://baghdadsniper.github.io/maksab/](https://baghdadsniper.github.io/maksab/).
 
-This contains everything you need to run your app locally.
+## Run locally
 
-View your app in AI Studio: https://ai.studio/apps/d3edc474-1b17-4dd2-a1a3-030bdd232091
+1. `npm install`
+2. `npm run dev`
 
-## Run Locally
-
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+Open http://localhost:3000/. Arabic is at `?lang=ar`.

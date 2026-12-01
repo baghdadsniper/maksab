@@ -2,7 +2,5 @@
   "name": "MAKSAB Digital Services",
   "description": "Bilingual (AR/EN) full digital services agency in the Gulf — web development, branding, content, social media, customer engagement, and business analysis built as one integrated system.",
   "requestFramePermissions": [],
-  "majorCapabilities": [
-    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
-  ]
+  "majorCapabilities": []
 }

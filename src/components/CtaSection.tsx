@@ -1,5 +1,4 @@
 import React, { useEffect, useRef } from 'react';
-import { Mail } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { WHATSAPP_CONFIG } from '../config/whatsapp';
 import {
@@ -250,25 +249,25 @@ export const CtaSection: React.FC = () => {
 
             <a
               ref={emailPillRef}
-              href={`mailto:${WHATSAPP_CONFIG.emailPlaceholder}`}
-              data-testid="cta-email-pill"
+              href="#privacy"
+              data-testid="cta-privacy-pill"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById('privacy')?.scrollIntoView({ behavior: 'smooth' });
+              }}
               className="group inline-flex items-center gap-3 px-7 py-4 rounded-full bg-transparent text-black border-2 border-black font-bold text-sm sm:text-base hover:bg-black hover:text-[#FFDD00] transition-colors cursor-pointer"
             >
               <span
                 ref={emailPillTextRef}
                 className="inline-flex items-center gap-3 pointer-events-none"
               >
-                <Mail className="w-5 h-5 shrink-0" strokeWidth={1.5} />
                 <span className="maksab-roll-link">
                   <span className="roll-inner">
-                    <span>{t.cta.emailPillLabel}</span>
+                    <span>{t.footer.privacyLink}</span>
                     <span className="roll-clone !text-[#FFDD00]" aria-hidden="true">
-                      {t.cta.emailPillLabel}
+                      {t.footer.privacyLink}
                     </span>
                   </span>
-                </span>
-                <span dir="ltr" className="font-mono-label text-xs sm:text-sm opacity-80">
-                  {WHATSAPP_CONFIG.emailPlaceholder}
                 </span>
               </span>
             </a>

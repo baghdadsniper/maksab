@@ -538,10 +538,10 @@ export const HeroSection: React.FC = () => {
 
             <a
               ref={secondaryBtnRef}
-              href="#work"
+              href="#services"
               onClick={(e) => {
                 e.preventDefault();
-                document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' });
+                document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' });
               }}
               className="group maksab-dir-btn-yellow inline-flex items-center gap-2 border border-white/30 bg-black text-white font-semibold text-sm sm:text-base px-6 sm:px-7 py-3.5 rounded-full overflow-hidden transition-colors duration-200 whitespace-nowrap cursor-pointer"
             >

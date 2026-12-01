@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { Mail, Check, Copy } from 'lucide-react';
+import { Check, Copy } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { WHATSAPP_CONFIG } from '../config/whatsapp';
 import {
@@ -48,14 +48,6 @@ export const FooterSection: React.FC = () => {
     setCopiedNumber(true);
     window.setTimeout(() => setCopiedNumber(false), 2000);
   };
-
-  const socialLinks = [
-    { label: 'Instagram', href: 'https://instagram.com' },
-    { label: 'X', href: 'https://x.com' },
-    { label: 'LinkedIn', href: 'https://linkedin.com' },
-    { label: 'TikTok', href: 'https://tiktok.com' },
-    { label: 'Snapchat', href: 'https://snapchat.com' },
-  ];
 
   const handleWordmarkMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (reduced || !fine || !wordmarkWrapRef.current) return;
@@ -129,19 +121,16 @@ export const FooterSection: React.FC = () => {
               ))}
             </nav>
 
-            <div className="flex flex-wrap items-center gap-4 text-xs font-mono-label text-neutral-400">
-              {socialLinks.map((soc) => (
-                <a
-                  key={soc.label}
-                  href={soc.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[#FFDD00] transition-colors"
-                >
-                  {soc.label}
-                </a>
-              ))}
-            </div>
+            <a
+              href="#privacy"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById('privacy')?.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className="text-xs font-mono-label text-neutral-400 hover:text-[#FFDD00] transition-colors"
+            >
+              {t.footer.privacyLink}
+            </a>
           </div>
 
           {/* Right: WhatsApp Pill (+20 109 071 1831) + Separate Copy Button + Email Pill + GCC Clocks */}
@@ -187,14 +176,6 @@ export const FooterSection: React.FC = () => {
                 )}
               </div>
             </div>
-
-            <a
-              href={`mailto:${WHATSAPP_CONFIG.emailPlaceholder}`}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/25 text-white text-xs font-semibold hover:border-[#FFDD00] hover:text-[#FFDD00] transition-colors"
-            >
-              <Mail className="w-3.5 h-3.5" strokeWidth={1.5} />
-              <span>{WHATSAPP_CONFIG.emailPlaceholder}</span>
-            </a>
 
             {/* Live GCC Clocks */}
             <div className="flex flex-wrap items-center gap-4 text-xs font-mono-label text-neutral-400">

@@ -9,8 +9,6 @@ interface ServicePreviewProps {
 
 export const ServicePreviewVisual: React.FC<ServicePreviewProps> = ({ serviceKey }) => {
   const [swatchIndex, setSwatchIndex] = useState(0);
-  const [socialReach, setSocialReach] = useState(12400);
-  const [seoStage, setSeoStage] = useState(0);
   const [nodeFixed, setNodeFixed] = useState(false);
 
   useEffect(() => {
@@ -19,22 +17,6 @@ export const ServicePreviewVisual: React.FC<ServicePreviewProps> = ({ serviceKey
         setSwatchIndex((i) => (i + 1) % 3);
       }, 1100);
       return () => window.clearInterval(id);
-    }
-    if (serviceKey === 'social') {
-      setSocialReach(8200);
-      const id = window.setInterval(() => {
-        setSocialReach((prev) => (prev >= 24800 ? 24800 : prev + 950));
-      }, 65);
-      return () => window.clearInterval(id);
-    }
-    if (serviceKey === 'seo') {
-      setSeoStage(0);
-      const t1 = window.setTimeout(() => setSeoStage(1), 450);
-      const t2 = window.setTimeout(() => setSeoStage(2), 1050);
-      return () => {
-        window.clearTimeout(t1);
-        window.clearTimeout(t2);
-      };
     }
     if (serviceKey === 'analysis') {
       setNodeFixed(false);
@@ -49,7 +31,7 @@ export const ServicePreviewVisual: React.FC<ServicePreviewProps> = ({ serviceKey
       <div className="w-full h-full flex flex-col justify-between p-4 sm:p-5 bg-[#0A0A0A] border border-white/15">
         <div className="flex items-center justify-between border-b border-white/10 pb-2.5 font-mono-label text-[10px] text-neutral-400">
           <span>RESPONSIVE BUILD</span>
-          <span className="text-[#FFDD00]">0.4s LCP · RTL/LTR</span>
+          <span className="text-[#FFDD00]">RTL · LTR</span>
         </div>
 
         <div className="my-auto flex items-end gap-3 py-3">
@@ -109,7 +91,7 @@ export const ServicePreviewVisual: React.FC<ServicePreviewProps> = ({ serviceKey
 
         <div className="flex items-center justify-between pt-2.5 border-t border-white/10 font-mono-label text-[10px]">
           <span className="text-neutral-400">CONVERSION ARCHITECTURE</span>
-          <span className="text-[#FFDD00] font-bold">100 / 100</span>
+          <span className="text-[#FFDD00] font-bold">LAYOUT</span>
         </div>
       </div>
     );
@@ -242,7 +224,7 @@ export const ServicePreviewVisual: React.FC<ServicePreviewProps> = ({ serviceKey
       <div className="w-full h-full flex flex-col justify-between p-4 sm:p-5 bg-[#0A0A0A] border border-white/15">
         <div className="flex items-center justify-between font-mono-label text-[10px] text-neutral-400">
           <span>SOCIAL ENGINE</span>
-          <span className="text-[#FFDD00] tabular-nums">{socialReach.toLocaleString()} LEADS</span>
+          <span className="text-[#FFDD00]">POSTS</span>
         </div>
 
         <div className="my-auto grid grid-cols-12 gap-3 items-end h-28 pt-2">
@@ -261,7 +243,7 @@ export const ServicePreviewVisual: React.FC<ServicePreviewProps> = ({ serviceKey
               className="w-12 h-16 bg-[#141414] border border-white/25 absolute"
             />
             <div className="w-12 h-16 bg-[#FFDD00] text-black border border-black relative z-10 flex items-center justify-center font-display-en text-sm">
-              +ROAS
+              POST
             </div>
           </div>
 
@@ -292,22 +274,22 @@ export const ServicePreviewVisual: React.FC<ServicePreviewProps> = ({ serviceKey
   // [005] SEO, AEO & GEO: plain editorial search bar + result rows climbing MAKSAB to #1 in yellow (zero AI feel)
   if (serviceKey === 'seo') {
     const rows = [
-      { rank: seoStage >= 2 ? '#1' : '#3', brand: 'YOUR BRAND (MAKSAB)', highlight: true },
-      { rank: seoStage >= 2 ? '#2' : '#1', brand: 'Competitor A', highlight: false },
-      { rank: seoStage >= 2 ? '#3' : '#2', brand: 'Competitor B', highlight: false },
+      { rank: '01', brand: 'Your page', highlight: true },
+      { rank: '02', brand: 'Other page', highlight: false },
+      { rank: '03', brand: 'Other page', highlight: false },
     ];
     return (
       <div className="w-full h-full flex flex-col justify-between p-4 sm:p-5 bg-[#0A0A0A] border border-white/15">
         <div className="flex items-center justify-between font-mono-label text-[10px] text-neutral-400">
           <span>SEO · AEO · GEO</span>
-          <span className="text-[#FFDD00]">RANK #1 ANSWER</span>
+          <span className="text-[#FFDD00]">SEARCH LAYOUT</span>
         </div>
 
         {/* Plain Editorial Search Bar */}
         <div className="my-auto space-y-2.5 py-2">
           <div className="border border-white/30 bg-black px-3 py-2 font-mono-label text-[11px] flex items-center justify-between">
             <span className="text-white truncate">
-              {seoStage >= 1 ? 'best digital agency in GCC' : 'best digital...'}
+              digital services · gulf
             </span>
             <span className="text-[#FFDD00] text-[9px] font-bold">SEARCH</span>
           </div>
@@ -316,10 +298,10 @@ export const ServicePreviewVisual: React.FC<ServicePreviewProps> = ({ serviceKey
             {rows.map((r) => (
               <motion.div
                 layout
-                key={r.brand}
+                key={r.rank}
                 transition={{ type: 'spring', stiffness: 320, damping: 28 }}
                 className={`px-3 py-1.5 border flex items-center justify-between font-mono-label text-[10px] ${
-                  r.highlight && seoStage >= 2
+                  r.highlight
                     ? 'bg-[#FFDD00] text-black border-[#FFDD00] font-bold'
                     : 'bg-[#121212] text-neutral-300 border-white/15'
                 }`}

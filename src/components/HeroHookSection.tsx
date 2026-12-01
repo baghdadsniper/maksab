@@ -623,7 +623,11 @@ export const HeroHookSection: React.FC<HeroHookSectionProps> = ({
           </div>
 
           {/* Center / Bottom-Left Giant Headline Mask Reveal */}
-          <div className="my-auto pt-36 md:pt-0 max-w-[680px] lg:max-w-[760px]">
+          <div
+            className={`my-auto pt-36 md:pt-0 max-w-[680px] lg:max-w-[760px] ${
+              dir === 'rtl' ? 'md:ms-auto' : ''
+            }`}
+          >
             {/* Rotated Sticker Badge */}
             <div
               ref={stickersFadeRef}
@@ -800,10 +804,10 @@ export const HeroHookSection: React.FC<HeroHookSectionProps> = ({
 
               <a
                 ref={secondaryBtnRef}
-                href="#work"
+                href="#services"
                 onClick={(e) => {
                   e.preventDefault();
-                  document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' });
+                  document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' });
                 }}
                 className="group inline-flex items-center gap-2 border-2 border-black bg-[#D9D8D4]/90 text-black font-semibold text-sm sm:text-base px-6 sm:px-7 py-3.5 rounded-full hover:bg-black hover:text-[#FFDD00] transition-colors whitespace-nowrap cursor-pointer"
               >

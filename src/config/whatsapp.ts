@@ -6,6 +6,4 @@ export const WHATSAPP_CONFIG = {
 
   prefilledEn: 'Hello MAKSAB, I want to start a project.',
   prefilledAr: 'مرحباً مكسب، أرغب في بدء مشروع.',
-  // Placeholder domain email — replace with agency's live domain inbox before production launch
-  emailPlaceholder: 'hello@your-domain.com',
 } as const;

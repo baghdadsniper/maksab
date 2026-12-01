@@ -1,6 +1,12 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { DICTIONARY, DictionaryContent, Lang } from '../i18n/dictionary';
 
+function readInitialLang(): Lang {
+  if (typeof window === 'undefined') return 'en';
+  const query = new URLSearchParams(window.location.search).get('lang');
+  return query === 'ar' ? 'ar' : 'en';
+}
+
 interface LanguageContextValue {
   lang: Lang;
   dir: 'ltr' | 'rtl';
@@ -13,15 +19,21 @@ interface LanguageContextValue {
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [lang, setLang] = useState<Lang>('en');
+  const [lang, setLang] = useState<Lang>(readInitialLang);
   const [isWiping, setIsWiping] = useState(false);
 
   const dir: 'ltr' | 'rtl' = lang === 'ar' ? 'rtl' : 'ltr';
 
   useEffect(() => {
+    const copy = DICTIONARY[lang];
     document.documentElement.lang = lang;
     document.documentElement.dir = dir;
-    document.title = DICTIONARY[lang].meta.seoTitle;
+    document.title = copy.meta.seoTitle;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', copy.meta.seoDescription);
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', copy.meta.seoTitle);
+    document
+      .querySelector('meta[property="og:description"]')
+      ?.setAttribute('content', copy.meta.seoDescription);
   }, [lang, dir]);
 
   const setLanguage = useCallback(
@@ -30,6 +42,10 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       const prefersReduced =
         typeof window !== 'undefined' &&
         window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const url = new URL(window.location.href);
+      url.searchParams.set('lang', next);
+      window.history.replaceState({}, '', url);
 
       if (prefersReduced) {
         setLang(next);

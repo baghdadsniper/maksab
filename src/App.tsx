@@ -10,7 +10,6 @@ import { ScrollHUD } from './components/ScrollHUD';
 import { Navbar } from './components/Navbar';
 import { HeroHookSection } from './components/HeroHookSection';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
-import { WorkProject } from './i18n/dictionary';
 import { shouldPlayHookSequence } from './utils/maksabLogic';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -37,12 +36,6 @@ const EcosystemSection = lazy(() =>
 const LogoStorySection = lazy(() =>
   import('./components/LogoStorySection').then((m) => ({ default: m.LogoStorySection }))
 );
-const ResultsSection = lazy(() =>
-  import('./components/ResultsSection').then((m) => ({ default: m.ResultsSection }))
-);
-const WorkSection = lazy(() =>
-  import('./components/WorkSection').then((m) => ({ default: m.WorkSection }))
-);
 const ProcessSection = lazy(() =>
   import('./components/ProcessSection').then((m) => ({ default: m.ProcessSection }))
 );
@@ -52,11 +45,11 @@ const StatementSection = lazy(() =>
 const CtaSection = lazy(() =>
   import('./components/CtaSection').then((m) => ({ default: m.CtaSection }))
 );
+const PrivacySection = lazy(() =>
+  import('./components/PrivacySection').then((m) => ({ default: m.PrivacySection }))
+);
 const FooterSection = lazy(() =>
   import('./components/FooterSection').then((m) => ({ default: m.FooterSection }))
-);
-const WorkModal = lazy(() =>
-  import('./components/Modals').then((m) => ({ default: m.WorkModal }))
 );
 
 function LazyRefreshTrigger() {
@@ -81,7 +74,6 @@ function MaksabExperience() {
   const { lang } = useLanguage();
   const [hookReady, setHookReady] = useState(getInitialImmediateState);
   const [navVisible, setNavVisible] = useState(getInitialImmediateState);
-  const [selectedProject, setSelectedProject] = useState<WorkProject | null>(null);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -144,24 +136,16 @@ function MaksabExperience() {
           <ServicesSection />
           <EcosystemSection />
           <LogoStorySection />
-          <ResultsSection />
-          <WorkSection onSelectProject={(p) => setSelectedProject(p)} />
           <ProcessSection />
           <StatementSection />
           <CtaSection />
+          <PrivacySection />
           <FooterSection />
           <LazyRefreshTrigger />
         </Suspense>
       </main>
 
       <FloatingWhatsApp visible={hookReady} />
-
-      <Suspense fallback={null}>
-        <WorkModal
-          project={selectedProject}
-          onClose={() => setSelectedProject(null)}
-        />
-      </Suspense>
     </div>
   );
 }

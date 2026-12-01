@@ -161,24 +161,6 @@ export const MeaningSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Sample Placeholder "Brands we grow" Monochrome Strip */}
-        <div className="mt-10 pt-8 border-t border-black/15 xl:pe-20">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <span className="font-mono-label text-[10px] text-black/60 tracking-widest shrink-0">
-              {t.meaning.brandsLabel}
-            </span>
-            <div className="flex flex-wrap items-center gap-6 sm:gap-10">
-              {t.meaning.placeholderBrands.map((brand) => (
-                <span
-                  key={brand}
-                  className="font-display-en text-lg sm:text-xl text-black/55 hover:text-black transition-colors tracking-wide select-none"
-                >
-                  {brand}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
       </div>
     </section>
   );

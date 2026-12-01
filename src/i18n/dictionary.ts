@@ -105,9 +105,6 @@ export interface DictionaryContent {
     body: string;
     cardCaption: string;
     cardTag: string;
-    brandsLabel: string;
-    // Placeholder sample client names — replace before launch
-    placeholderBrands: string[];
   };
   manifesto: {
     sectionLabel: string;
@@ -175,6 +172,9 @@ export interface DictionaryContent {
     backToTop: string;
     closingLine: string;
     rights: string;
+    privacyLink: string;
+    privacyTitle: string;
+    privacyBody: string[];
     positioningLine: string;
     cities: { name: string; tz: string }[];
   };
@@ -216,7 +216,6 @@ export const DICTIONARY: Record<Lang, DictionaryContent> = {
     },
     nav: {
       links: [
-        { id: 'work', label: 'Work' },
         { id: 'services', label: 'Services' },
         { id: 'process', label: 'Process' },
         { id: 'about', label: 'About' },
@@ -236,7 +235,7 @@ export const DICTIONARY: Record<Lang, DictionaryContent> = {
       headlineLines: ["WE DON'T POST.", 'WE PROFIT.'],
       highlightWord: 'PROFIT.',
       primaryCta: 'Start Your Win',
-      secondaryCta: 'See Our Work',
+      secondaryCta: 'See the Services',
       scrollLabel: 'SCROLL ↓',
       skipLabel: 'SKIP',
     },
@@ -258,7 +257,7 @@ export const DICTIONARY: Record<Lang, DictionaryContent> = {
       subtext:
         'Web, branding, content, social media, search visibility and business analysis. Six services, one connected system built to return revenue across the Gulf.',
       primaryCta: 'Start Your Win',
-      secondaryCta: 'See Our Work',
+      secondaryCta: 'See the Services',
     },
     marquee: {
       englishItems: [
@@ -290,8 +289,6 @@ export const DICTIONARY: Record<Lang, DictionaryContent> = {
       body: "In Arabic, 'maksab' means gain. In our practice, it means every riyal, dirham and dinar you spend returns with weight.",
       cardCaption: 'Saudi ambition meets sharp digital discipline.',
       cardTag: 'MADE FOR THE GULF',
-      brandsLabel: 'SAMPLE PLACEHOLDER PARTNERS',
-      placeholderBrands: ['GULF VENTURES', 'AL-MAJID TECH', 'NOOR RETAIL', 'RIYADH HOUSE', 'QATAR CAPITAL'],
     },
     manifesto: {
       sectionLabel: '[003] · ONE INTEGRATED SYSTEM',
@@ -534,7 +531,7 @@ export const DICTIONARY: Record<Lang, DictionaryContent> = {
     },
     cta: {
       titleLines: ['READY', 'TO WIN?'],
-      subtitle: 'Write to us on WhatsApp or email to book a scoped build or full agency retainer.',
+      subtitle: 'Message us on WhatsApp to book a scoped build or a full agency retainer.',
       whatsappPillLabel: 'Message on WhatsApp',
       emailPillLabel: 'Send Email',
       arrowLabel: 'Start project on WhatsApp',
@@ -545,6 +542,14 @@ export const DICTIONARY: Record<Lang, DictionaryContent> = {
       backToTop: 'Back to Top ↑',
       closingLine: 'GIVE IT ROOM TO WIN.',
       rights: '© 2026 MAKSAB DIGITAL SERVICES. All rights reserved.',
+      privacyLink: 'Privacy',
+      privacyTitle: 'Privacy',
+      privacyBody: [
+        'This page is published by MAKSAB Digital Services.',
+        'The site has no accounts and does not set analytics cookies.',
+        'A WhatsApp message is handled by WhatsApp. We use what you send only to reply about a project. We do not sell it.',
+        'To ask about a message you already sent, use the WhatsApp number shown on this page.',
+      ],
       positioningLine: 'Riyadh · Dubai · Doha · Kuwait · Manama · Muscat',
       cities: [
         { name: 'RIYADH', tz: 'Asia/Riyadh' },
@@ -588,7 +593,6 @@ export const DICTIONARY: Record<Lang, DictionaryContent> = {
     },
     nav: {
       links: [
-        { id: 'work', label: 'أعمالنا' },
         { id: 'services', label: 'خدماتنا' },
         { id: 'process', label: 'منهجنا' },
         { id: 'about', label: 'من نحن' },
@@ -608,7 +612,7 @@ export const DICTIONARY: Record<Lang, DictionaryContent> = {
       headlineLines: ['ما نكتفي بالنشر.', 'نحقق لك المكسب.'],
       highlightWord: 'المكسب.',
       primaryCta: 'ابدأ مكسبك',
-      secondaryCta: 'شاهد أعمالنا',
+      secondaryCta: 'شاهد الخدمات',
       scrollLabel: 'مرر للأسفل ↓',
       skipLabel: 'تخطي',
     },
@@ -630,7 +634,7 @@ export const DICTIONARY: Record<Lang, DictionaryContent> = {
       subtext:
         'مواقع، هوية، محتوى، سوشيال ميديا، ظهور في البحث وتحليل أعمال. ست خدمات، منظومة واحدة، لنتائج مالية ملموسة في الخليج.',
       primaryCta: 'ابدأ مكسبك',
-      secondaryCta: 'شاهد أعمالنا',
+      secondaryCta: 'شاهد الخدمات',
     },
     marquee: {
       englishItems: [
@@ -662,8 +666,6 @@ export const DICTIONARY: Record<Lang, DictionaryContent> = {
       body: 'في العربية، «مكسب» تعني الربح. وعندنا، تعني أن كل ريال ودرهم ودينار تصرفه يعود لك بقيمة أكبر.',
       cardCaption: 'طموح خليجي مع انضباط رقمي واضح.',
       cardTag: 'صُنع للسوق الخليجي',
-      brandsLabel: 'براندات (أمثلة استرشادية)',
-      placeholderBrands: ['GULF VENTURES', 'AL-MAJID TECH', 'NOOR RETAIL', 'RIYADH HOUSE', 'QATAR CAPITAL'],
     },
     manifesto: {
       sectionLabel: '[003] · المنظومة المتكاملة',
@@ -906,7 +908,7 @@ export const DICTIONARY: Record<Lang, DictionaryContent> = {
     },
     cta: {
       titleLines: ['جاهز', 'تكسب؟'],
-      subtitle: 'راسلنا مباشرة عبر واتساب أو البريد الإلكتروني لحجز مشروعك القادم.',
+      subtitle: 'راسلنا على واتساب لحجز بناء محدد أو تعاقد وكالة كامل.',
       whatsappPillLabel: 'تواصل واتساب',
       emailPillLabel: 'أرسل بريد إلكتروني',
       arrowLabel: 'ابدأ مشروعك على واتساب',
@@ -917,6 +919,14 @@ export const DICTIONARY: Record<Lang, DictionaryContent> = {
       backToTop: 'العودة للأعلى ↑',
       closingLine: 'اترك له مساحة ليكسب.',
       rights: '© 2026 مكسب دجتال سرفس. جميع الحقوق محفوظة.',
+      privacyLink: 'الخصوصية',
+      privacyTitle: 'الخصوصية',
+      privacyBody: [
+        'تنشر هذه الصفحة مكسب دجتال سرفس.',
+        'لا توجد حسابات على الموقع، ولا نضع ملفات تعريف لتحليل الزيارات.',
+        'رسالة واتساب تعالجها واتساب. نستخدم ما ترسله للرد على مشروعك فقط، ولا نبيعه.',
+        'للسؤال عن رسالة أرسلتها، استخدم رقم واتساب الظاهر في هذه الصفحة.',
+      ],
       positioningLine: 'الرياض · دبي · الدوحة · الكويت · المنامة · مسقط',
       cities: [
         { name: 'الرياض', tz: 'Asia/Riyadh' },

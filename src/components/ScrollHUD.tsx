@@ -7,7 +7,7 @@ export const ScrollHUD: React.FC = () => {
   const [scrollState, setScrollState] = useState({
     progress: 0,
     activeIndex: 1,
-    totalSections: 14,
+    totalSections: 13,
   });
 
   useEffect(() => {
@@ -16,7 +16,7 @@ export const ScrollHUD: React.FC = () => {
         window.scrollY,
         document.documentElement.scrollHeight,
         window.innerHeight,
-        14
+        13
       );
       setScrollState(next);
     };
