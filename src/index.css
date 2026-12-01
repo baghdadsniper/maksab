@@ -1,0 +1,318 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    background-color: var(--maksab-black);
+    color: var(--maksab-white);
+    font-family: var(--font-body-en);
+    scroll-behavior: auto;
+    overflow-x: clip;
+  }
+
+  html[dir="rtl"] {
+    font-family: var(--font-body-ar);
+  }
+
+  body {
+    background-color: var(--maksab-black);
+    color: var(--maksab-white);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--maksab-yellow);
+    outline-offset: 3px;
+  }
+}
+
+/* Hide default system cursor on desktop fine-pointer devices when custom cursor is active */
+@media (hover: hover) and (pointer: fine) {
+  html:not(.reduced-motion),
+  html:not(.reduced-motion) body,
+  html:not(.reduced-motion) a,
+  html:not(.reduced-motion) button,
+  html:not(.reduced-motion) [role="button"] {
+    cursor: none !important;
+  }
+}
+
+/* Bind local Thmanyah Serif faces if installed on client system */
+@font-face {
+  font-family: "Thmanyah Serif Display";
+  src: local("Thmanyah Serif Display Bold"), local("ThmanyahSerifDisplay-Bold");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Thmanyah Serif Text";
+  src: local("Thmanyah Serif Text"), local("ThmanyahSerifText-Regular");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+.font-display-en {
+  font-family: var(--font-display-en);
+  letter-spacing: -0.02em;
+}
+
+.font-editorial-en {
+  font-family: var(--font-editorial-en);
+}
+
+.font-display-ar {
+  font-family: var(--font-display-ar);
+  letter-spacing: 0 !important;
+  word-spacing: 0.04em;
+}
+
+.font-mono-label {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.maksab-paper-grid {
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+::-webkit-scrollbar-thumb {
+  background: #262626;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #FFDD00;
+}
+
+/* 12-column hairline grid at exact 6% opacity */
+.maksab-hairline-grid {
+  background-image: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.06) 1px,
+    transparent 1px
+  );
+  background-size: calc(100% / 12) 100%;
+}
+
+/* 3% subtle film grain texture */
+@keyframes maksab-grain-shift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  25% {
+    transform: translate3d(-1.2%, 0.8%, 0);
+  }
+  50% {
+    transform: translate3d(1%, -1.2%, 0);
+  }
+  75% {
+    transform: translate3d(-0.7%, -0.6%, 0);
+  }
+}
+
+.maksab-film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+  animation: maksab-grain-shift 0.5s steps(2, end) infinite;
+}
+
+/* Rolling text swap for all nav links and buttons */
+.maksab-roll-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  overflow: hidden;
+  line-height: 1.45;
+}
+.maksab-roll-link .roll-inner {
+  display: block;
+  position: relative;
+  transition: transform 0.28s cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: transform;
+}
+.maksab-roll-link:hover .roll-inner,
+.maksab-roll-link:focus-visible .roll-inner,
+.group:hover .maksab-roll-link .roll-inner {
+  transform: translateY(calc(-100% - 0.35em));
+}
+.maksab-roll-link .roll-clone {
+  position: absolute;
+  top: calc(100% + 0.35em);
+  left: 0;
+  right: 0;
+  color: #FFDD00;
+}
+
+/* Arrow slide-out / slide-in on button hover */
+.maksab-arrow-swap {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+}
+.maksab-arrow-swap .arrow-primary,
+.maksab-arrow-swap .arrow-clone {
+  transition: transform 0.3s cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: transform;
+}
+.maksab-arrow-swap .arrow-clone {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(-120%, 120%, 0);
+}
+.group:hover .maksab-arrow-swap .arrow-primary {
+  transform: translate3d(120%, -120%, 0);
+}
+.group:hover .maksab-arrow-swap .arrow-clone {
+  transform: translate3d(0, 0, 0);
+}
+html[dir="rtl"] .maksab-arrow-swap .arrow-clone {
+  transform: translate3d(120%, 120%, 0);
+}
+html[dir="rtl"] .group:hover .maksab-arrow-swap .arrow-primary {
+  transform: translate3d(-120%, -120%, 0);
+}
+html[dir="rtl"] .group:hover .maksab-arrow-swap .arrow-clone {
+  transform: translate3d(0, 0, 0);
+}
+
+/* Directional fill from exact cursor entry point (--fill-x, --fill-y) */
+.maksab-dir-btn {
+  position: relative;
+  isolation: isolate;
+}
+.maksab-dir-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: #ffffff;
+  border-radius: inherit;
+  z-index: 0;
+  clip-path: circle(0% at var(--fill-x, 50%) var(--fill-y, 50%));
+  transition: clip-path 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.maksab-dir-btn:hover::before,
+.maksab-dir-btn:focus-visible::before {
+  clip-path: circle(155% at var(--fill-x, 50%) var(--fill-y, 50%));
+}
+
+.maksab-dir-btn-yellow {
+  position: relative;
+  isolation: isolate;
+}
+.maksab-dir-btn-yellow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: #FFDD00;
+  border-radius: inherit;
+  z-index: 0;
+  clip-path: circle(0% at var(--fill-x, 50%) var(--fill-y, 50%));
+  transition: clip-path 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.maksab-dir-btn-yellow:hover::before,
+.maksab-dir-btn-yellow:focus-visible::before {
+  clip-path: circle(155% at var(--fill-x, 50%) var(--fill-y, 50%));
+}
+.maksab-dir-btn-yellow:hover,
+.maksab-dir-btn-yellow:focus-visible {
+  color: #000000;
+  border-color: #FFDD00;
+}
+
+/* Slow 4-second WhatsApp ring pulse */
+@keyframes maksab-wa-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  65% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+.animate-wa-ring {
+  animation: maksab-wa-pulse 4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Custom cursor click ripple burst */
+@keyframes maksab-cursor-ripple {
+  0% {
+    transform: translate(-50%, -50%) scale(0.7);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(3.5);
+    opacity: 0;
+  }
+}
+
+/* Slow circular rotation for VIEW / شاهد circular path */
+@keyframes maksab-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-spin-slow {
+  animation: maksab-spin-slow 9s linear infinite;
+}
+
+/* Subtle 6px idle float on locked Hero M mark */
+@keyframes maksab-m-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+/* Looping vertical scroll line indicator in Hook footer */
+@keyframes maksab-scroll-cue {
+  0% {
+    transform: translateY(-100%);
+  }
+  50% {
+    transform: translateY(100%);
+  }
+  100% {
+    transform: translateY(220%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maksab-film-grain,
+  .animate-wa-ring,
+  .animate-spin-slow {
+    animation: none !important;
+  }
+  .maksab-roll-link .roll-inner,
+  .maksab-arrow-swap .arrow-primary,
+  .maksab-arrow-swap .arrow-clone,
+  .maksab-dir-btn::before,
+  .maksab-dir-btn-yellow::before {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,22 @@
+:root {
+  --maksab-black: #000000;
+  --maksab-surface: #0D0D0D;
+  --maksab-surface-elevated: #141414;
+  --maksab-white: #FFFFFF;
+  --maksab-yellow: #FFDD00;
+  --maksab-muted: #8A8A8A;
+  --maksab-offwhite: #EDEBE5;
+  --maksab-hook-gray: #D9D8D4;
+  --maksab-hairline: rgba(255, 255, 255, 0.07);
+  --maksab-hairline-dark: rgba(0, 0, 0, 0.14);
+
+  --ease-premium: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --font-display-en: "Anton", "Bebas Neue", Impact, sans-serif;
+  --font-body-en: "Inter", system-ui, -apple-system, sans-serif;
+  --font-editorial-en: "Playfair Display", Georgia, serif;
+  --font-display-ar: "Thmanyah Serif Display", "Noto Naskh Arabic", "Tajawal", sans-serif;
+  --font-body-ar: "Thmanyah Serif Text", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
